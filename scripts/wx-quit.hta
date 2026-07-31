@@ -1,0 +1,57 @@
+<!--
+alert_weather 「降雨アラート終了」ショートカット用ポップアップダイアログ(Windows, mshta)。
+「終了」「再起動」「キャンセル」を選ばせ、選択結果に応じて wx-cli を実行する。
+wx-quit.bat(setup_autostart_win.bat が wx-quit.bat.template から生成)が環境変数
+WX_PROJECT_ROOT / WX_PYTHONW_BIN を設定してから `mshta.exe wx-quit.hta` を起動する。
+-->
+<html>
+<head>
+<title>alert_weather</title>
+<HTA:APPLICATION
+    ID="wxQuitDialog"
+    APPLICATIONNAME="alert_weather"
+    SINGLEINSTANCE="yes"
+    CAPTION="yes"
+    SYSMENU="no"
+    MAXIMIZEBUTTON="no"
+    MINIMIZEBUTTON="no"
+    BORDER="dialog"
+    BORDERSTYLE="normal"
+    SHOWINTASKBAR="no"
+/>
+<style>
+    body { font-family: "Meiryo UI", sans-serif; font-size: 13px; margin: 16px; }
+    p { margin-bottom: 16px; }
+    button { width: 100%; padding: 8px; margin-bottom: 8px; font-size: 13px; }
+</style>
+<script language="VBScript">
+Sub RunWxCli(subcommand)
+    Dim shell, projectRoot, pythonwBin, cmd
+    Set shell = CreateObject("WScript.Shell")
+    projectRoot = shell.ExpandEnvironmentStrings("%WX_PROJECT_ROOT%")
+    pythonwBin = shell.ExpandEnvironmentStrings("%WX_PYTHONW_BIN%")
+    cmd = "cmd /c cd /d """ & projectRoot & """ && """ & pythonwBin & """ -m alert_weather.apps.wx_cli " & subcommand
+    shell.Run cmd, 0, False
+    window.close()
+End Sub
+
+Sub OnStop
+    RunWxCli "stop"
+End Sub
+
+Sub OnRestart
+    RunWxCli "restart"
+End Sub
+
+Sub OnCancel
+    window.close()
+End Sub
+</script>
+</head>
+<body>
+<p>降雨アラート(alert_weather)をどうしますか？</p>
+<button onclick="OnStop">終了する</button>
+<button onclick="OnRestart">再起動する</button>
+<button onclick="OnCancel">キャンセル</button>
+</body>
+</html>

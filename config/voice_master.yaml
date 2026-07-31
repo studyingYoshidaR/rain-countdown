@@ -1,0 +1,89 @@
+# 通知文言のテキストマスタ(FR-3.6)。
+# 音声生成方式によらず、全ての通知文言はこのファイルを唯一の情報源とする。
+# chime: urgent(緊急系) / info(情報系) / none(チャイムなし)
+# prewarm: true の文言は起動時にキャッシュ存在を検証し、欠損分は起動時に合成する。
+# slots: prewarm対象でスロットを持つ文言について、事前生成する値の組み合わせを列挙する。
+
+phrases:
+  countdown_60:
+    text: "およそ60分後に雨が降り始める見込みです"
+    chime: info
+    prewarm: true
+  countdown_30:
+    text: "およそ30分後に雨が降り始める見込みです"
+    chime: info
+    prewarm: true
+  countdown_10:
+    text: "まもなく雨がふります。およそ10分後です"
+    chime: urgent
+    prewarm: true
+  countdown_5:
+    text: "まもなく雨がふります。およそ5分後です"
+    chime: urgent
+    prewarm: true
+  rain_started:
+    text: "雨が降り始めました"
+    chime: urgent
+    prewarm: true
+  onset_cancelled:
+    text: "降雨の予測は解除されました"
+    chime: info
+    prewarm: true
+  thunder_started:
+    text: "雷注意報が発表されました"
+    chime: info
+    prewarm: true
+  thunder_cleared:
+    text: "雷注意報は解除されました"
+    chime: info
+    prewarm: true
+  thunder_suffix:
+    text: "雷注意報が発表されています"
+    chime: none
+    prewarm: true
+  halfday_low:
+    text: "今後{hours}時間の降雨リスクは低い見込みです"
+    slots:
+      hours: [6, 7, 8, 9, 10, 11, 12]
+    chime: info
+    prewarm: true
+  halfday_conditional:
+    text: "今後{hours}時間ににわか雨の可能性があります"
+    slots:
+      hours: [6, 7, 8, 9, 10, 11, 12]
+    chime: info
+    prewarm: true
+  halfday_high:
+    text: "今後{hours}時間は降雨リスクが高い見込みです"
+    slots:
+      hours: [6, 7, 8, 9, 10, 11, 12]
+    chime: info
+    prewarm: true
+  halfday_unavailable:
+    text: "気象データを取得できないため、降雨リスクを判定できませんでした"
+    chime: info
+    prewarm: true
+  halfday_degraded:
+    text: "一部の気象データが取得できないため、簡易的な判定です"
+    chime: none
+    prewarm: true
+  monitoring_lost:
+    text: "気象データの取得に失敗しています"
+    chime: info
+    prewarm: true
+  monitoring_resumed:
+    text: "監視を再開しました"
+    chime: info
+    prewarm: true
+  voice_test:
+    text: "音声通知のテストです"
+    chime: info
+    prewarm: true
+  simulation_prefix:
+    text: "これはシミュレーションです。"
+    chime: none
+    prewarm: true
+  repeat_notice:
+    text: "繰り返します。"
+    chime: none
+    prewarm: true

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=alert_weather 終了
+Comment=降雨予測・通知システムを終了/再起動する
+Exec=bash {{PROJECT_ROOT}}/scripts/wx-quit.sh
+Terminal=false
+Categories=Utility;

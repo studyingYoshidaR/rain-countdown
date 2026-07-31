@@ -1,0 +1,84 @@
+# 設定ファイルのテンプレート。初回起動時に config.yaml が無ければ本ファイルから
+# 自動生成される(手動でコピーしてもよい: cp config/config.example.yaml config/config.yaml)。
+# config.yaml は端末固有の設定を保持するため git 追跡対象外(.gitignore)。
+# 値の意味は各 README を参照。ここの値は動作するデフォルト。
+location:
+  lat: 35.6812
+  lon: 139.7671
+  jma_forecast_area: "130000"   # 東京都（府県予報JSONの取得先）
+  jma_forecast_subarea: "130010" # 東京地方（一次細分区域。降水確率の抽出対象）
+  jma_city_code: "1310100"      # 千代田区（雷注意報の抽出対象）
+
+countdown:
+  rain_threshold_mmh: 1.0
+  stages_min: [60, 30, 10, 5]   # 各段階に voice_master.yaml の countdown_{N} 文言が必要
+  pixel_window: 3
+  notify_cancel: true
+
+# 夜間などの通知抑止時間帯(FR-1.6)。enabled: false で全時間帯通知する。
+quiet_hours:
+  enabled: true
+  window_jst:
+  - "23:00"
+  - "06:00"
+  # 抑止時間帯中に音声を抑止する通知種別(true = 抑止する)。種別ごとに変更可能。
+  suppress:
+    countdown_stage: true    # カウントダウン段階通知
+    rain_started: false      # 降雨開始(実況検知)
+    onset_cancelled: true    # 降雨予測の解除
+    thunder_started: false   # 雷注意報の発表
+    thunder_cleared: true    # 雷注意報の解除
+    halfday: false           # G2判定結果(早朝5:30実行は抑止時間帯内のため既定は通知)
+    system: true             # 監視不能/再開などのシステム通知
+  # countdown_stage を抑止していても、予測降水強度がこの閾値以上なら通知する(緊急退避支援)
+  strong_rain_override_enabled: true
+  strong_rain_override_mmh: 10.0
+
+thunder:
+  enabled: true
+  poll_minutes: 10
+  notify_clear: true
+
+halfday_forecast:
+  run_times_jst:
+  - "05:30"
+  - "16:30"
+  run_window_hours: 9
+  catchup_minutes: 60
+  high_total_mm: 1.0            # 「リスク高」判定の窓内合計雨量閾値[mm]
+  high_pop_percent: 50          # 「リスク高」判定の降水確率閾値[%]
+  cond_total_mm: 0.5            # 「条件付き」判定の窓内合計雨量閾値[mm]
+  cond_pop_percent: 30          # 「条件付き」判定の降水確率閾値[%]
+
+audio:
+  volume: 90
+  speaker: 2                    # VOICEVOX話者ID(alert_jmaの設定値に合わせる)
+  assets_dir: "assets/voice"
+  chime_info_path:              # 情報系チャイムWAV。空ならバンドルの assets/voice/chime_info.wav を使用(GUI設定タブで変更可)
+  chime_urgent_path:            # 緊急系チャイムWAV。空ならバンドルの assets/voice/chime_urgent.wav を使用(GUI設定タブで変更可)
+  linux:
+    module_dir: "../util/audio"
+    device_name: "combined"
+  win32:
+    module_dir: "reference"
+    device_name:
+
+ipc:
+  port: 58210
+
+gui:
+  show_on_start: false
+  update_interval_ms: 1000
+
+http:
+  # Yr.no等の外部APIが要求する識別可能なUser-Agent。連絡先を各自設定すること。
+  user_agent: "alert-weather/0.1 (contact: please-fill-in@example.com)"
+  timeout_sec: 10
+  retries: 3
+
+# 実データ取得を経由せず、各通知を疑似発火して動作確認するための機能。
+# 本番稼働中でも実行可能(通知冒頭に "simulation_prefix" が前置され、
+# シミュレーションであることが音声で明示される)。false で ipc/wx_cli の
+# simulate コマンドを拒否する。
+simulation:
+  enabled: true

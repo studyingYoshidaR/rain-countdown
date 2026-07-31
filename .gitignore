@@ -1,0 +1,33 @@
+# reference
+reference/
+
+# cache
+*.pyc
+
+# audio
+*.wav
+*.mp3
+
+# image
+*.jpg
+*.png
+*.gif
+*.jpeg
+
+# video
+*.mp4
+
+# runtime state (per-instance persisted state, not source)
+state/
+
+# per-device configuration (generated from config.example.yaml on first run).
+# Keep device-specific settings out of version control; edit config.example.yaml
+# for template/default changes instead.
+config/config.yaml
+
+# generated from wx-quit.sh.template by setup_autostart.sh (contains an absolute Python path)
+scripts/wx-quit.sh
+
+# python packaging artifacts
+*.egg-info/
+__pycache__/

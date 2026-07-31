@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# alert_weather を終了/再起動するためのポップアップダイアログを表示する(デスクトップショートカット用)。
+# zenity で「終了」「再起動」「キャンセル」を選ばせ、選択に応じて wx-cli stop / restart を実行する。
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_BIN="{{PYTHON_BIN}}"
+
+if ! command -v zenity >/dev/null 2>&1; then
+    echo "zenity が見つかりません。'sudo apt install zenity' でインストールしてください。" >&2
+    exit 1
+fi
+
+selected=$(zenity --list --title="alert_weather" --hide-header \
+    --text="降雨アラート(alert_weather)をどうしますか？" \
+    --radiolist --column="" --column="操作" \
+    TRUE "終了する" FALSE "再起動する" \
+    --width=320 --height=220) || exit 0
+
+case "$selected" in
+    "終了する") subcommand="stop" ;;
+    "再起動する") subcommand="restart" ;;
+    *) exit 0 ;;
+esac
+
+cd "$SCRIPT_DIR/.."
+"$PYTHON_BIN" -m alert_weather.apps.wx_cli "$subcommand"

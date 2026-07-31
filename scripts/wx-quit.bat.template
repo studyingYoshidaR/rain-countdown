@@ -1,0 +1,8 @@
+@echo off
+REM alert_weather を終了/再起動するためのポップアップダイアログを表示する(デスクトップショートカット用)。
+REM 「終了する」「再起動する」「キャンセル」を選ばせ、選択に応じて wx-cli stop / restart を実行する。
+REM setup_autostart_win.bat がプロジェクトルートの絶対パスを埋め込んで生成する。
+REM (デスクトップにコピーされるため、%~dp0 基準の相対パスは使えない)
+set "WX_PROJECT_ROOT={{PROJECT_ROOT}}"
+set "WX_PYTHONW_BIN={{PYTHONW_BIN}}"
+start "" mshta.exe "{{PROJECT_ROOT}}\scripts\wx-quit.hta"

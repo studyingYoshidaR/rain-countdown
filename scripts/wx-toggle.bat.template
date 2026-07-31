@@ -1,0 +1,7 @@
+@echo off
+REM alert_weather のGUI表示on/offを切り替える(デスクトップショートカット用)。
+REM 未起動の場合はwx_cli側が本体を新規起動する(FR-5.4)。
+REM setup_autostart_win.bat がプロジェクトルートの絶対パスを埋め込んで生成する。
+REM (デスクトップにコピーされるため、%~dp0 基準の相対パスは使えない)
+cd /d "{{PROJECT_ROOT}}"
+"{{PYTHONW_BIN}}" -m alert_weather.apps.wx_cli toggle

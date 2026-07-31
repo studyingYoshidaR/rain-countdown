@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=alert_weather 表示切替
+Comment=降雨予測・通知システムのGUI表示を切り替える
+Exec={{PYTHON_BIN}} -m alert_weather.apps.wx_cli toggle
+Terminal=false
+Categories=Utility;
